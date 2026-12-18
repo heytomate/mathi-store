@@ -5,11 +5,10 @@ import { formatPricePEN } from '@domain/products/product.rules';
 import { addToCart, openCartDrawer } from '@components/cart/cart.store';
 import { useFavorites } from '@components/shared/favorites.store';
 
-interface FeaturedProductsProps {
-  products: Product[];
-}
+import { useLiveProducts } from '@components/shared/useLiveProducts';
 
-export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({ products }) => {
+export const FeaturedProducts: React.FC = () => {
+  const { products, notice } = useLiveProducts(true);
   const [selectedSwatches, setSelectedSwatches] = useState<Record<string, number>>({});
   const [justAdded, setJustAdded] = useState<string | null>(null);
   const { favorites, toggleFavorite } = useFavorites();
@@ -21,8 +20,11 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({ products }) 
     openCartDrawer();
   }
 
+  if (!products.length) return notice;
+
   return (
     <section className="mx-auto max-w-[1280px] px-4 sm:px-8 py-6">
+      {notice}
       <div className="flex items-end justify-between gap-4 mb-6">
         <h2 className="inline-block border-b-2 border-orange-500 pb-1.5 text-xl sm:text-2xl font-semibold tracking-tight text-zinc-900">
           Ofertas de temporada

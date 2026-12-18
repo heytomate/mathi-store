@@ -7,6 +7,7 @@ import { buildWhatsappUrl } from '@domain/shared/whatsapp.service';
 export const HomeFooter: React.FC = () => {
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'sent' | 'error'>('idle');
+  const [sentUrl, setSentUrl] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
   async function handleQuickQuestion(event: React.SyntheticEvent) {
@@ -25,6 +26,7 @@ export const HomeFooter: React.FC = () => {
       return;
     }
 
+    setSentUrl(result.whatsappUrl);
     setStatus('sent');
     setMessage('');
     window.open(result.whatsappUrl, '_blank', 'noopener,noreferrer');
@@ -117,6 +119,7 @@ export const HomeFooter: React.FC = () => {
               <div className="flex items-center gap-1.5">
                 <input
                   type="text"
+                  disabled={status === 'submitting'}
                   value={message}
                   onChange={(e) => {
                     setMessage(e.target.value);
@@ -144,7 +147,7 @@ export const HomeFooter: React.FC = () => {
               )}
               {status === 'sent' && (
                 <p className="mt-1.5 text-[11px] text-emerald-600">
-                  Consulta registrada. Abriendo WhatsApp...
+                  Consulta registrada. <a className="underline" href={sentUrl} target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
                 </p>
               )}
             </form>
