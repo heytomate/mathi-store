@@ -38,7 +38,7 @@ export const HomeFooter: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Columna 1: Nosotros */}
           <div>
-            <h3 className="text-sm font-semibold text-zinc-900">Nosotros</h3>
+            <h3 className="text-sm font-semibold text-zinc-900">Visítanos</h3>
             <ul className="mt-3.5 space-y-2.5 text-xs text-zinc-600">
               <li className="flex items-start gap-2">
                 <MapPin className="h-3.5 w-3.5 mt-0.5 text-orange-500 shrink-0" />
@@ -103,11 +103,11 @@ export const HomeFooter: React.FC = () => {
                   rel="noopener noreferrer"
                   className="hover:text-zinc-950"
                 >
-                  WhatsApp: {STORE_INFO.whatsappDisplay}
+                  WhatsApp · {STORE_INFO.whatsappDisplay}
                 </a>
               </li>
               <li className="text-zinc-500">
-                Fundas para iPhone a pedido y asesoría 1 a 1.
+                Agrega productos al carrito y coordina la disponibilidad y el pago por WhatsApp.
               </li>
             </ul>
           </div>
