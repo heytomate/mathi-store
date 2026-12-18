@@ -18,7 +18,6 @@ import { useFavorites } from '@components/shared/favorites.store';
 import {
   ProductCategorySchema,
   ProductFilterQuerySchema,
-  type Product,
   type ProductCategory,
   type SortOption,
 } from '@domain/products/product.schema';
@@ -31,10 +30,7 @@ import { CATEGORY_META } from '@domain/shared/store.constants';
 import { buildWhatsappUrl } from '@domain/shared/whatsapp.service';
 import { ProductCard } from './ProductCard';
 
-interface CatalogExplorerProps {
-  initialProducts: Product[];
-  dataSource: 'supabase' | 'local';
-}
+import { useLiveProducts } from '@components/shared/useLiveProducts';
 
 type SidebarKey = 'all' | ProductCategory | 'favorites';
 
@@ -52,9 +48,8 @@ const SIDEBAR_ITEMS: {
   { key: 'favorites', label: 'Favoritos', icon: Heart },
 ];
 
-export const CatalogExplorer: React.FC<CatalogExplorerProps> = ({
-  initialProducts,
-}) => {
+export const CatalogExplorer: React.FC = () => {
+  const { products: initialProducts, notice, status } = useLiveProducts();
   const [activeSidebar, setActiveSidebar] = useState<SidebarKey>('all');
   const [brand, setBrand] = useState('');
   const [subtype, setSubtype] = useState('');
@@ -320,7 +315,10 @@ export const CatalogExplorer: React.FC<CatalogExplorerProps> = ({
           </div>
 
           {/* Listado de productos */}
-          {filteredProducts.length === 0 ? (
+          {notice}
+          {status === 'loading' || status === 'error' ? null : !initialProducts.length ? (
+            <p className="py-12 text-center">No hay productos disponibles en este momento.</p>
+          ) : filteredProducts.length === 0 ? (
             <div className="mt-8 flex flex-col items-center justify-center rounded-xl bg-[#f5f5f7] border border-zinc-200/70 py-16 px-6 text-center">
               <p className="text-base font-bold text-zinc-900">
                 No encontramos esa combinación

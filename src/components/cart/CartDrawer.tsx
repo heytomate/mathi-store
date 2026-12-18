@@ -66,12 +66,16 @@ export const CartDrawer: React.FC = () => {
     setSubmitting(false);
 
     if (!result.ok) {
-      setFieldErrors(result.fieldErrors);
+      setFieldErrors({
+        ...result.fieldErrors,
+        form: result.fieldErrors.deviceModel || result.fieldErrors.notes ||
+          result.fieldErrors.items || result.formError || 'Revisa el pedido.',
+      });
       return;
     }
 
     setSuccessUrl(result.whatsappUrl);
-    clearCart();
+    if (JSON.stringify(readCart()) === JSON.stringify(items)) clearCart();
     setCustomerName('');
     setCustomerPhone('');
     setDeviceModel('');
@@ -316,6 +320,9 @@ export const CartDrawer: React.FC = () => {
                   <MessageCircle className="h-4 w-4" />
                   {submitting ? 'Registrando pedido...' : 'Enviar pedido por WhatsApp'}
                 </button>
+                {fieldErrors.form && (
+                  <p role="alert" className="text-sm text-red-700">{fieldErrors.form}</p>
+                )}
               </form>
             </div>
           )}
